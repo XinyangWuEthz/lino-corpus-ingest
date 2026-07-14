@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lino-biotech.example/schemas/corpus.schema.json",
+  "title": "Lino documentation-assistant corpus",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "version",
+    "meta",
+    "documents"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "corpus_format_version",
+        "tool_version",
+        "parser_version",
+        "source_content_sha256",
+        "document_count"
+      ],
+      "properties": {
+        "corpus_format_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "tool_version": {
+          "type": "string"
+        },
+        "parser_version": {
+          "type": "string"
+        },
+        "source_content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "document_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "source_id",
+          "title",
+          "path",
+          "url",
+          "content",
+          "citation",
+          "breadcrumbs",
+          "parent_title",
+          "parent_path",
+          "domain_tags",
+          "keywords",
+          "aliases",
+          "answer_types",
+          "source_type",
+          "product_scope",
+          "authority_tier"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string"
+          },
+          "breadcrumbs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parent_title": {
+            "type": "string"
+          },
+          "parent_path": {
+            "type": "string"
+          },
+          "domain_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answer_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "external_reference",
+              "glossary",
+              "scientific_paper",
+              "vendor_doc"
+            ]
+          },
+          "product_scope": {
+            "type": "string",
+            "enum": [
+              "experiment_design",
+              "mixed",
+              "product",
+              "science",
+              "unknown"
+            ]
+          },
+          "authority_tier": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Declarative registry of external knowledge sources ingested by
+# `lino-corpus-ingest build`.
+#
+# This committed registry contains ONLY the permissioned SPR Pages source.
+# PDF sources reference copyrighted books and are NOT committed here; copy
+# `sources.local.toml.example` to `sources.local.toml` (gitignored) and point
+# it at your own licensed source_files/ PDFs.
+
+[[source]]
+format = "html_sitemap"
+source_id_prefix = "sprpages-"
+title_prefix = "SPR Pages"
+source_type = "external_reference"
+product_scope = "science"
+authority_tier = 4
+base_url = "https://www.sprpages.nl"
+sitemap_url = "https://www.sprpages.nl/index.php?id=1&option=com_osmap&view=html"
+license = "Used with permission of the SPR Pages author; every chunk links back to the source page."

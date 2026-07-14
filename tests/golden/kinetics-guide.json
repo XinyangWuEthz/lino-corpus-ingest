@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "meta": {
+    "corpus_format_version": 1,
+    "tool_version": "0.1.0",
+    "parser_version": "docling-parse==5.11.0",
+    "source_content_sha256": "dffa66e6b8ab907941103b5bc00bfa86ed5b00c8309f58d2a050eb3dfa097848",
+    "document_count": 2
+  },
+  "documents": [
+    {
+      "source_id": "kinetics-guide-kinetic-analysis-guide-page-1-kinetic-analysis-guide",
+      "title": "Kinetic Analysis Guide",
+      "path": "https://example.com/kinetic-guide.pdf#page=1",
+      "url": "https://example.com/kinetic-guide.pdf#page=1",
+      "content": "Association kinetics Association measures how quickly analyte binds to immobilized ligand. The observed rate depends on analyte concentration and association rate.",
+      "citation": "Scientific references — Kinetic Analysis Guide › Kinetic Analysis Guide, p. 1 (example.com)",
+      "breadcrumbs": [
+        "Scientific references",
+        "Kinetic Analysis Guide",
+        "p. 1"
+      ],
+      "parent_title": "Kinetic Analysis Guide",
+      "parent_path": "https://example.com/kinetic-guide.pdf",
+      "domain_tags": [
+        "analysis",
+        "guide",
+        "kinetic",
+        "references",
+        "scientific"
+      ],
+      "keywords": [],
+      "aliases": [],
+      "answer_types": [
+        "concept"
+      ],
+      "source_type": "scientific_paper",
+      "product_scope": "science",
+      "authority_tier": 3
+    },
+    {
+      "source_id": "kinetics-guide-kinetic-analysis-guide-page-2-dissociation-kinetics",
+      "title": "Dissociation kinetics",
+      "path": "https://example.com/kinetic-guide.pdf#page=2",
+      "url": "https://example.com/kinetic-guide.pdf#page=2",
+      "content": "Dissociation measures how quickly the complex separates after injection. The dissociation rate constant contributes to the equilibrium affinity.",
+      "citation": "Scientific references — Kinetic Analysis Guide › Dissociation kinetics, p. 2 (example.com)",
+      "breadcrumbs": [
+        "Scientific references",
+        "Kinetic Analysis Guide",
+        "Dissociation kinetics",
+        "p. 2"
+      ],
+      "parent_title": "Kinetic Analysis Guide",
+      "parent_path": "https://example.com/kinetic-guide.pdf",
+      "domain_tags": [
+        "analysis",
+        "dissociation",
+        "guide",
+        "kinetic",
+        "kinetics",
+        "references",
+        "scientific"
+      ],
+      "keywords": [],
+      "aliases": [],
+      "answer_types": [
+        "concept"
+      ],
+      "source_type": "scientific_paper",
+      "product_scope": "science",
+      "authority_tier": 3
+    }
+  ]
+}

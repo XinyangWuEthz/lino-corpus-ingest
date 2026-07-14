@@ -1,0 +1,34 @@
+# Example local registry override for PDF sources.
+#
+# Copy this file to `sources.local.toml` (gitignored) and edit it to point at
+# your own LICENSED PDFs under a `source_files/` directory next to the TOML.
+# NEVER commit `sources.local.toml` or any file under `source_files/` — those
+# hold copyrighted material.
+#
+# Local PDF paths MUST be relative and MUST stay inside the registry's own
+# directory (path traversal such as "../secret.pdf" is rejected).
+
+# --- Remote PDF (downloaded at build time) -----------------------------------
+[[source]]
+format = "pdf"
+source_id_prefix = "example-remote-guide-"
+title_prefix = "Example reference library"
+source_type = "scientific_paper"
+product_scope = "science"
+authority_tier = 3
+document_title = "Example Scientific Reference"
+url = "https://example.com/example-scientific-reference.pdf"
+license = "open access; replace with the real license of your source"
+
+# --- Local PDF (read from disk, optional citation URL) -----------------------
+[[source]]
+format = "pdf"
+source_id_prefix = "example-local-guide-"
+title_prefix = "Example reference library"
+source_type = "scientific_paper"
+product_scope = "science"
+authority_tier = 3
+document_title = "Example Local Reference"
+path = "source_files/example-local-reference.pdf"
+citation_url = "https://example.com/example-local-reference.pdf"
+license = "local/internal use only; replace with the real license of your source"

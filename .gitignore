@@ -1,0 +1,24 @@
+# Copyrighted source PDFs — never commit
+source_files/
+source_files/*.pdf
+
+# Local, non-permissioned registry overrides
+sources.local.toml
+
+# Build output / generated corpus
+/build/
+/dist/
+/out/
+*.egg-info/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.pyright/
+
+# OS
+.DS_Store

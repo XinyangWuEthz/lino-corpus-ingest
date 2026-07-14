@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "meta": {
+    "corpus_format_version": 1,
+    "tool_version": "0.1.0",
+    "parser_version": "docling-parse==5.11.0",
+    "source_content_sha256": "868ed4730852336310245cd4d186c9cc340797bad8ce05a08265ab094e6628ae",
+    "document_count": 3
+  },
+  "documents": [
+    {
+      "source_id": "sprpages-kinetics-top",
+      "title": "Kinetics",
+      "path": "https://www.sprpages.nl/kinetics#top",
+      "url": "https://www.sprpages.nl/kinetics#top",
+      "content": "Surface plasmon resonance measures binding between an analyte in solution and a ligand immobilised on the sensor surface. The response over time is called a sensorgram and encodes the kinetics of the interaction.",
+      "citation": "SPR Pages — Kinetics › Kinetics (sprpages.nl)",
+      "breadcrumbs": [
+        "SPR Pages",
+        "Kinetics"
+      ],
+      "parent_title": "Kinetics",
+      "parent_path": "https://www.sprpages.nl/kinetics",
+      "domain_tags": [
+        "kinetics",
+        "pages",
+        "spr"
+      ],
+      "keywords": [],
+      "aliases": [],
+      "answer_types": [
+        "concept"
+      ],
+      "source_type": "external_reference",
+      "product_scope": "science",
+      "authority_tier": 4
+    },
+    {
+      "source_id": "sprpages-kinetics-one-to-one",
+      "title": "The 1:1 interaction model",
+      "path": "https://www.sprpages.nl/kinetics#one-to-one",
+      "url": "https://www.sprpages.nl/kinetics#one-to-one",
+      "content": "The observed rate constant k_obs equals k_on times the analyte concentration C plus k_off. Fitting the association and dissociation phases of the sensorgram to this single-exponential model yields the on and off rate constants for a simple 1:1 binding interaction.",
+      "citation": "SPR Pages — Kinetics › The 1:1 interaction model (sprpages.nl)",
+      "breadcrumbs": [
+        "SPR Pages",
+        "Kinetics",
+        "The 1:1 interaction model"
+      ],
+      "parent_title": "Kinetics",
+      "parent_path": "https://www.sprpages.nl/kinetics",
+      "domain_tags": [
+        "interaction",
+        "kinetics",
+        "model",
+        "pages",
+        "spr",
+        "the"
+      ],
+      "keywords": [],
+      "aliases": [],
+      "answer_types": [
+        "concept"
+      ],
+      "source_type": "external_reference",
+      "product_scope": "science",
+      "authority_tier": 4
+    },
+    {
+      "source_id": "sprpages-kinetics-affinity",
+      "title": "Affinity from kinetics",
+      "path": "https://www.sprpages.nl/kinetics#affinity",
+      "url": "https://www.sprpages.nl/kinetics#affinity",
+      "content": "The equilibrium dissociation constant KD is the ratio k_off divided by k_on. A smaller KD corresponds to a tighter interaction. Kinetic measurements therefore give both the rate constants and the affinity from a single concentration series.",
+      "citation": "SPR Pages — Kinetics › Affinity from kinetics (sprpages.nl)",
+      "breadcrumbs": [
+        "SPR Pages",
+        "Kinetics",
+        "Affinity from kinetics"
+      ],
+      "parent_title": "Kinetics",
+      "parent_path": "https://www.sprpages.nl/kinetics",
+      "domain_tags": [
+        "affinity",
+        "from",
+        "kinetics",
+        "pages",
+        "spr"
+      ],
+      "keywords": [],
+      "aliases": [],
+      "answer_types": [
+        "concept"
+      ],
+      "source_type": "external_reference",
+      "product_scope": "science",
+      "authority_tier": 4
+    }
+  ]
+}
