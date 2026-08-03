@@ -13,7 +13,13 @@ from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
 
 from .models import CORPUS_FORMAT_VERSION
-from .registry import ALLOWED_PRODUCT_SCOPES, ALLOWED_SOURCE_TYPES
+from .registry import (
+    ALLOWED_CLAIM_TYPES,
+    ALLOWED_PRODUCT_SCOPES,
+    ALLOWED_SOURCE_TYPES,
+    ALLOWED_TECHNOLOGIES,
+    ALLOWED_TRANSFERABILITY,
+)
 
 
 class CorpusValidationError(ValueError):
@@ -61,6 +67,25 @@ _DOCUMENT_SCHEMA: dict[str, Any] = {
         "source_type": {"type": "string", "enum": sorted(ALLOWED_SOURCE_TYPES)},
         "product_scope": {"type": "string", "enum": sorted(ALLOWED_PRODUCT_SCOPES)},
         "authority_tier": {"type": "integer"},
+        # Lino taxonomy: optional and additive. A record that omits a key gets
+        # Lino's own inference, so corpora written before these existed stay
+        # valid and CORPUS_FORMAT_VERSION does not move.
+        "source_technology": {
+            "type": "string",
+            "enum": sorted(ALLOWED_TECHNOLOGIES),
+        },
+        "applicable_technologies": {
+            "type": "array",
+            "items": {"type": "string", "enum": sorted(ALLOWED_TECHNOLOGIES)},
+        },
+        "claim_types": {
+            "type": "array",
+            "items": {"type": "string", "enum": sorted(ALLOWED_CLAIM_TYPES)},
+        },
+        "transferability": {
+            "type": "string",
+            "enum": sorted(ALLOWED_TRANSFERABILITY),
+        },
     },
 }
 

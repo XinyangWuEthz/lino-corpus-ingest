@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "meta": {
+    "corpus_format_version": 1,
+    "tool_version": "0.2.0",
+    "parser_version": "html-blocks==1",
+    "source_content_sha256": "d65f7cc599c2020141aa5985a6c392d9dbab4dd3c7fc3fc5932963ae7412a4f3",
+    "document_count": 4
+  },
+  "documents": [
+    {
+      "source_id": "lino-shop-consumables-collection",
+      "title": "Consumables",
+      "path": "https://shop.lino-biotech.com/collections/consumables",
+      "url": "https://shop.lino-biotech.com/collections/consumables",
+      "content": "Consumables\n\nConsumables for sample handling and instrument maintenance in focal molography experiments:\n\n1. Cleaning solutions\n2. Glass vials and caps for sample storage\n\nProducts in this collection:\n- Caps for glass vials\n- Glass vials for sampler\n- Quality control oligo (lyophilized)",
+      "citation": "Lino Biotech Consumables — Consumables (shop.lino-biotech.com)",
+      "breadcrumbs": [
+        "Lino Biotech Consumables",
+        "Consumables"
+      ],
+      "parent_title": "Lino Biotech Consumables",
+      "parent_path": "https://shop.lino-biotech.com",
+      "domain_tags": [
+        "biotech",
+        "consumables",
+        "lino"
+      ],
+      "keywords": [
+        "Caps for glass vials",
+        "Consumables",
+        "Glass vials for sampler",
+        "Quality control oligo (lyophilized)"
+      ],
+      "aliases": [
+        "Consumables"
+      ],
+      "answer_types": [
+        "overview",
+        "reference"
+      ],
+      "source_type": "lino_docs",
+      "product_scope": "product",
+      "authority_tier": 1,
+      "source_technology": "lino_focal_molography",
+      "applicable_technologies": [
+        "lino_focal_molography"
+      ],
+      "claim_types": [
+        "general"
+      ],
+      "transferability": "focal_validated"
+    },
+    {
+      "source_id": "lino-shop-consumables-product-15213492994423",
+      "title": "Caps for glass vials",
+      "path": "https://shop.lino-biotech.com/products/caps-for-glass-vials",
+      "url": "https://shop.lino-biotech.com/products/caps-for-glass-vials",
+      "content": "Caps for glass vials\n\nReplacement caps with a silicone septum for the glass vials used in the autosampler.\n\nClosure | Pack\nCrimp | 100\nScrew | 100\n\nVendor: Example Biotech AG\n\nOptions:\n- Closure type: Crimp, Screw\n\nVariants:\n- SKU 130-141-301: Crimp\n- SKU 130-141-302: Screw",
+      "citation": "Lino Biotech Consumables — Consumables › Caps for glass vials (shop.lino-biotech.com)",
+      "breadcrumbs": [
+        "Lino Biotech Consumables",
+        "Consumables",
+        "Caps for glass vials"
+      ],
+      "parent_title": "Consumables",
+      "parent_path": "https://shop.lino-biotech.com/collections/consumables",
+      "domain_tags": [
+        "biotech",
+        "caps",
+        "consumables",
+        "for",
+        "glass",
+        "lino",
+        "vials"
+      ],
+      "keywords": [
+        "130-141-301",
+        "130-141-302",
+        "Caps for glass vials",
+        "Closure type",
+        "Crimp",
+        "Screw"
+      ],
+      "aliases": [
+        "Caps for glass vials",
+        "Crimp",
+        "Screw"
+      ],
+      "answer_types": [
+        "reference"
+      ],
+      "source_type": "lino_docs",
+      "product_scope": "product",
+      "authority_tier": 1,
+      "source_technology": "lino_focal_molography",
+      "applicable_technologies": [
+        "lino_focal_molography"
+      ],
+      "claim_types": [
+        "general"
+      ],
+      "transferability": "focal_validated"
+    },
+    {
+      "source_id": "lino-shop-consumables-product-15220392984951",
+      "title": "Glass vials for sampler",
+      "path": "https://shop.lino-biotech.com/products/glass-vials-for-sampler",
+      "url": "https://shop.lino-biotech.com/products/glass-vials-for-sampler",
+      "content": "Glass vials for sampler\n\nTransparent borosilicate glass vials for sample storage and autosampler operation. Four configurations cover the most common sample volumes and cap formats:\n\n- Crimp cap, 0.3 mL\n- Crimp cap, 2 mL\n- Screw cap, 0.3 mL\n- Screw cap, 2 mL\n\nEach pack contains 100 vials for low protein binding and chemical resistance.\n\nProduct type: Consumable\nVendor: Example Biotech AG\nTags: storage, vials\n\nOptions:\n- Volume: 2 mL, 0.3 mL\n- Closure Type: Crimp Cap, Screw Cap\n\nVariants:\n- SKU 130-141-201: 2 mL / Crimp Cap (Volume: 2 mL; Closure Type: Crimp Cap)\n- SKU 130-141-202: 2 mL / Screw Cap (Volume: 2 mL; Closure Type: Screw Cap)\n- SKU 130-141-203: 0.3 mL / Crimp Cap (Volume: 0.3 mL; Closure Type: Crimp Cap)\n- SKU 130-141-204: 0.3 mL / Screw Cap (Volume: 0.3 mL; Closure Type: Screw Cap)",
+      "citation": "Lino Biotech Consumables — Consumables › Glass vials for sampler (shop.lino-biotech.com)",
+      "breadcrumbs": [
+        "Lino Biotech Consumables",
+        "Consumables",
+        "Glass vials for sampler"
+      ],
+      "parent_title": "Consumables",
+      "parent_path": "https://shop.lino-biotech.com/collections/consumables",
+      "domain_tags": [
+        "biotech",
+        "consumables",
+        "for",
+        "glass",
+        "lino",
+        "sampler",
+        "vials"
+      ],
+      "keywords": [
+        "0.3 mL",
+        "130-141-201",
+        "130-141-202",
+        "130-141-203",
+        "130-141-204",
+        "2 mL",
+        "Closure Type",
+        "Consumable",
+        "Crimp Cap",
+        "Glass vials for sampler",
+        "Screw Cap",
+        "storage",
+        "vials",
+        "Volume"
+      ],
+      "aliases": [
+        "0.3 mL / Crimp Cap",
+        "0.3 mL / Screw Cap",
+        "2 mL / Crimp Cap",
+        "2 mL / Screw Cap",
+        "Glass vials for sampler"
+      ],
+      "answer_types": [
+        "reference"
+      ],
+      "source_type": "lino_docs",
+      "product_scope": "product",
+      "authority_tier": 1,
+      "source_technology": "lino_focal_molography",
+      "applicable_technologies": [
+        "lino_focal_molography"
+      ],
+      "claim_types": [
+        "general"
+      ],
+      "transferability": "focal_validated"
+    },
+    {
+      "source_id": "lino-shop-consumables-product-15379820740983",
+      "title": "Quality control oligo (lyophilized)",
+      "path": "https://shop.lino-biotech.com/products/quality-control-oligo",
+      "url": "https://shop.lino-biotech.com/products/quality-control-oligo",
+      "content": "Quality control oligo (lyophilized)\n\nQC oligo standards are sequence-matched to the sensor chip and verify successful hybridization across all measurement spots.\n\nAmount: 10 nmol\nLyophilized\n\nSelect the complementary sequence for your matching chip.\n\nProduct type: Adapters\nVendor: Example Biotech AG\nTags: oligo, QC\n\nOptions:\n- Complementary sequence ID: 1, 2, BF (for backfilling)\n\nVariants:\n- SKU 130-141-275: 1\n- SKU 130-141-276: 2\n- SKU 130-141-277: BF (for backfilling)",
+      "citation": "Lino Biotech Consumables — Consumables › Quality control oligo (lyophilized) (shop.lino-biotech.com)",
+      "breadcrumbs": [
+        "Lino Biotech Consumables",
+        "Consumables",
+        "Quality control oligo (lyophilized)"
+      ],
+      "parent_title": "Consumables",
+      "parent_path": "https://shop.lino-biotech.com/collections/consumables",
+      "domain_tags": [
+        "biotech",
+        "consumables",
+        "control",
+        "lino",
+        "lyophilized",
+        "oligo",
+        "quality"
+      ],
+      "keywords": [
+        "1",
+        "130-141-275",
+        "130-141-276",
+        "130-141-277",
+        "2",
+        "Adapters",
+        "BF (for backfilling)",
+        "Complementary sequence ID",
+        "oligo",
+        "QC",
+        "Quality control oligo (lyophilized)"
+      ],
+      "aliases": [
+        "1",
+        "2",
+        "BF (for backfilling)",
+        "Quality control oligo (lyophilized)"
+      ],
+      "answer_types": [
+        "reference"
+      ],
+      "source_type": "lino_docs",
+      "product_scope": "product",
+      "authority_tier": 1,
+      "source_technology": "lino_focal_molography",
+      "applicable_technologies": [
+        "lino_focal_molography"
+      ],
+      "claim_types": [
+        "general"
+      ],
+      "transferability": "focal_validated"
+    }
+  ]
+}

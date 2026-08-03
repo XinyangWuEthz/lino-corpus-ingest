@@ -18,6 +18,7 @@ from dataclasses import dataclass
 import httpx
 
 from .adapters.pdf import FetchedPdf, fetch_pdf
+from .adapters.shopify import ShopifyCollection, fetch_shopify_collection
 from .adapters.spr_osmap import parse_sitemap_links
 from .boilerplate import drop_boilerplate
 from .chunker import chunk_page
@@ -25,6 +26,7 @@ from .html_extract import extract_sections
 from .pdf_extract import extract_pdf_sections
 from .records import chunk_to_record
 from .registry import HtmlSitemapSource, PdfSource
+from .shopify_records import build_shopify_records, shopify_source_bytes
 
 logger = logging.getLogger(__name__)
 
@@ -103,8 +105,12 @@ def build_pdf_records(
 __all__ = [
     "FetchedPage",
     "FetchedPdf",
+    "ShopifyCollection",
     "build_external_records",
     "build_pdf_records",
+    "build_shopify_records",
     "fetch_pages",
     "fetch_pdf",
+    "fetch_shopify_collection",
+    "shopify_source_bytes",
 ]
