@@ -49,6 +49,7 @@ _RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 _JSON_MEDIA_TYPE = "application/json"
 _JSON_HEADERS = {"Accept": _JSON_MEDIA_TYPE}
 _DELTA_SECONDS = re.compile(r"\d{1,7}")
+_COUNT_MISMATCH_FAIL = "fail"
 
 
 class ShopifyHTTPError(ShopifyError):
@@ -65,6 +66,15 @@ class ShopifyPaginationError(ShopifyError):
 
 class ShopifyEmptyCollectionError(ShopifyError):
     """Raised when a collection yields no products at all."""
+
+
+class ShopifyCountMismatchError(ShopifyError):
+    """Raised when the fetched product count disagrees with ``products_count``.
+
+    Only raised for sources configured with ``count_mismatch = "fail"``, which
+    is the right setting for a first-party store where the two numbers should
+    agree and a disagreement means a possibly incomplete snapshot.
+    """
 
 
 @dataclass(frozen=True)
@@ -109,13 +119,19 @@ class ShopifyCollection:
 class RetryPolicy:
     """Bounded retry with injectable clock and sleep so tests never wait.
 
+    ``Retry-After`` is a floor, never a suggestion: the wait is the larger of
+    the server's value and our schedule. Rather than truncate a long
+    ``Retry-After`` — which would come back before the store allows and earn a
+    harder rate limit — the accumulated wait is bounded by ``total_deadline``
+    and the fetch fails outright once honouring the header would exceed it.
+
     ``sleep``/``now`` must stay builtins or lambdas: a ``def``-defined module
     function installed as a dataclass default would bind ``self``.
     """
 
     max_attempts: int = 4
     backoff: tuple[float, ...] = (0.5, 1.0, 2.0)
-    max_retry_after: float = 30.0
+    total_deadline: float = 120.0
     sleep: Callable[[float], None] = time.sleep
     now: Callable[[], float] = time.time
 
@@ -126,6 +142,8 @@ class RetryPolicy:
             raise ValueError(
                 "RetryPolicy.backoff must cover max_attempts - 1 retries"
             )
+        if self.total_deadline < 0:
+            raise ValueError("RetryPolicy.total_deadline must be >= 0")
 
 
 _DEFAULT_RETRY = RetryPolicy()
@@ -225,10 +243,10 @@ def _delay(retry: RetryPolicy, attempt: int, *, retry_after: float | None) -> fl
     scheduled = retry.backoff[attempt - 1]
     if retry_after is None:
         return scheduled
-    # Honour the server when it asks for more time; ignore a Retry-After: 0
-    # that would otherwise produce a hot loop. Cap so a hostile or clock-skewed
-    # value cannot wedge the build.
-    return min(max(retry_after, scheduled), retry.max_retry_after)
+    # Retry-After is a floor. It is never truncated: coming back early is what
+    # earns a longer ban. A Retry-After: 0 from a misconfigured proxy still
+    # loses to the schedule, so it cannot produce a hot loop.
+    return max(retry_after, scheduled)
 
 
 def _get_json(
@@ -240,6 +258,21 @@ def _get_json(
     params: Mapping[str, str] | None = None,
 ) -> Mapping[str, object]:
     last_error = ""
+    spent = 0.0
+
+    def wait(attempt: int, retry_after: float | None) -> None:
+        nonlocal spent
+        delay = _delay(retry, attempt, retry_after=retry_after)
+        if spent + delay > retry.total_deadline:
+            raise ShopifyHTTPError(
+                f"{url}: retrying would wait {delay:.0f}s "
+                f"({spent + delay:.0f}s total), exceeding the "
+                f"{retry.total_deadline:.0f}s retry deadline; "
+                "failing rather than retrying earlier than the store allows"
+            )
+        spent += delay
+        retry.sleep(delay)
+
     for attempt in range(1, retry.max_attempts + 1):
         request = client.build_request("GET", url, params=params, headers=_JSON_HEADERS)
         try:
@@ -248,7 +281,7 @@ def _get_json(
             last_error = f"transport error: {error}"
             if attempt == retry.max_attempts:
                 break
-            retry.sleep(_delay(retry, attempt, retry_after=None))
+            wait(attempt, None)
             continue
 
         if response.status_code in _RETRY_STATUSES:
@@ -256,7 +289,7 @@ def _get_json(
             if attempt == retry.max_attempts:
                 break
             after = _parse_retry_after(response.headers.get("retry-after"), retry)
-            retry.sleep(_delay(retry, attempt, retry_after=after))
+            wait(attempt, after)
             continue
 
         if response.status_code != 200:
@@ -493,7 +526,7 @@ def fetch_shopify_collection(
         )
 
     raw_products = _fetch_products(
-        client, origin, handle, retry, page_limit, max_pages
+        client, origin, handle, retry, page_limit, max_pages, products_count
     )
     if not raw_products:
         # An empty documents array is structurally schema-valid, so without
@@ -506,18 +539,20 @@ def fetch_shopify_collection(
         _normalize_product(raw, f"collection {handle}") for raw in raw_products
     )
     if products_count is not None and products_count != len(products):
-        # Warning, not fatal: products_count is served by a different request
-        # and counts collection membership, while products.json returns items
-        # published to the online-store channel. A routine catalogue edit
-        # between the two requests must not turn the build red. Truncated
-        # pagination is caught by the hard pagination errors instead.
-        logger.warning(
-            "Shopify collection %s reports products_count=%d but %d product(s) "
-            "were fetched",
-            handle,
-            products_count,
-            len(products),
+        # The two numbers can legitimately differ: products_count is served by
+        # a different request and counts collection membership, while
+        # products.json returns items published to the online-store channel.
+        # For a third-party store that is routine, so the default only warns;
+        # for a first-party store the numbers should agree and a disagreement
+        # means a possibly incomplete snapshot, so the source can opt into
+        # failing rather than overwriting a good corpus with a partial one.
+        message = (
+            f"Shopify collection {handle} reports products_count="
+            f"{products_count} but {len(products)} product(s) were fetched"
         )
+        if entry.count_mismatch == _COUNT_MISMATCH_FAIL:
+            raise ShopifyCountMismatchError(message)
+        logger.warning("%s", message)
 
     return ShopifyCollection(
         collection_id=_require_int(
@@ -545,6 +580,7 @@ def _fetch_products(
     retry: RetryPolicy,
     page_limit: int,
     max_pages: int,
+    expected_count: int | None,
 ) -> tuple[Mapping[str, object], ...]:
     url = f"{origin.root}/collections/{handle}/products.json"
     cursor = _PageCursor()
@@ -596,6 +632,10 @@ def _fetch_products(
                 f"{len(products)} product(s) but no new product ids; "
                 "pagination is not advancing"
             )
+        if expected_count is not None and len(cursor.seen_ids) == expected_count:
+            # The store's own count agrees with what we hold, so the catalogue
+            # is complete and the probe page would be a wasted request.
+            break
 
     if cursor.duplicates:
         logger.warning(

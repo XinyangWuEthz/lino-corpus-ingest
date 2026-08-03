@@ -2,7 +2,7 @@
   "version": 1,
   "meta": {
     "corpus_format_version": 1,
-    "tool_version": "0.2.0",
+    "tool_version": "0.2.1",
     "parser_version": "html-blocks==1",
     "source_content_sha256": "d65f7cc599c2020141aa5985a6c392d9dbab4dd3c7fc3fc5932963ae7412a4f3",
     "document_count": 4
@@ -28,9 +28,13 @@
       ],
       "keywords": [
         "Caps for glass vials",
+        "caps-for-glass-vials",
         "Consumables",
+        "consumables",
         "Glass vials for sampler",
-        "Quality control oligo (lyophilized)"
+        "glass-vials-for-sampler",
+        "Quality control oligo (lyophilized)",
+        "quality-control-oligo"
       ],
       "aliases": [
         "Consumables"
@@ -78,6 +82,7 @@
         "130-141-301",
         "130-141-302",
         "Caps for glass vials",
+        "caps-for-glass-vials",
         "Closure type",
         "Crimp",
         "Screw"
@@ -136,6 +141,7 @@
         "Consumable",
         "Crimp Cap",
         "Glass vials for sampler",
+        "glass-vials-for-sampler",
         "Screw Cap",
         "storage",
         "vials",
@@ -197,7 +203,8 @@
         "Complementary sequence ID",
         "oligo",
         "QC",
-        "Quality control oligo (lyophilized)"
+        "Quality control oligo (lyophilized)",
+        "quality-control-oligo"
       ],
       "aliases": [
         "1",

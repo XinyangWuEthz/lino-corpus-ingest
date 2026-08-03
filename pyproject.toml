@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lino-corpus-ingest"
-version = "0.2.0"
+version = "0.2.1"
 description = "Standalone ingestion of HTML sitemaps, PDFs and Shopify collections into the Lino documentation-assistant corpus JSON contract."
 readme = "README.md"
 license = { text = "MIT" }

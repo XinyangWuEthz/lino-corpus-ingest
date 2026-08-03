@@ -21,8 +21,14 @@ license = "Used with permission of the SPR Pages author; every chunk links back 
 # First-party lino Biotech shop collection, ingested from Shopify's structured
 # collection/product JSON. Only stable catalogue facts are ingested: titles,
 # descriptions, product types, tags, options, variant SKUs and canonical URLs.
-# Prices, availability, inventory and timestamps are deliberately excluded, so
-# this corpus must never be used to answer price or stock questions.
+# Structured price, availability, inventory and timestamp fields are excluded.
+# Free-form descriptions are ingested as written and may still mention such
+# details, so this corpus is not an authoritative source for them.
+#
+# count_mismatch = "fail": this is a first-party store, so the collection's own
+# products_count and the number of products fetched should agree. If they do
+# not, the snapshot may be incomplete and failing is better than overwriting a
+# good corpus with a partial one.
 [[source]]
 format = "shopify_collection"
 source_id_prefix = "lino-shop-consumables-"
@@ -36,4 +42,5 @@ claim_types = ["general"]
 transferability = "focal_validated"
 base_url = "https://shop.lino-biotech.com"
 collection_handle = "consumables"
+count_mismatch = "fail"
 license = "first-party"

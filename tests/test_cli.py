@@ -250,3 +250,25 @@ def test_validate_subcommand_rejects_invalid(tmp_path: Path) -> None:
     bad.write_text(json.dumps({"version": 2, "meta": {}, "documents": []}), "utf-8")
     code = cli_module.main(["validate", "--corpus", str(bad)])
     assert code == 1
+
+
+def test_verbose_does_not_enable_httpx_wire_logging(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """httpx/httpcore DEBUG records can contain headers, including cookies."""
+    import logging
+
+    _patch_client(monkeypatch, _sitemap_responder())
+    config = _write_config(tmp_path, _SITEMAP_CONFIG)
+
+    for name in ("httpx", "httpcore", "lino_corpus_ingest"):
+        logging.getLogger(name).setLevel(logging.NOTSET)
+    logging.getLogger().setLevel(logging.WARNING)
+
+    cli_module.main(
+        ["build", "--config", str(config), "--output", str(tmp_path / "out"), "-v"]
+    )
+
+    assert logging.getLogger("lino_corpus_ingest").getEffectiveLevel() == logging.DEBUG
+    assert logging.getLogger("httpx").getEffectiveLevel() > logging.DEBUG
+    assert logging.getLogger("httpcore").getEffectiveLevel() > logging.DEBUG

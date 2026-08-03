@@ -399,3 +399,14 @@ def test_padding_empty_option_values_do_not_leave_dangling_separators() -> None:
     assert "- SKU SKU-2: Large" in content
     assert ";  " not in content
     assert "- ; " not in content
+
+
+def test_keywords_include_product_and_collection_handles() -> None:
+    records = _records()
+    product = _by_id(records, "lino-shop-consumables-product-15220392984951")
+    overview = _by_id(records, "lino-shop-consumables-collection")
+
+    assert "glas-vials-for-macs-sampler" in _strings(product, "keywords")
+    overview_keywords = _strings(overview, "keywords")
+    assert "consumables" in overview_keywords
+    assert "glas-vials-for-macs-sampler" in overview_keywords

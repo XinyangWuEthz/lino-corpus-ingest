@@ -317,8 +317,12 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
-    level = logging.DEBUG if getattr(args, "verbose", False) else logging.INFO
-    logging.basicConfig(level=level, format="%(message)s")
+    # The root logger stays at INFO even under -v: raising it to DEBUG would
+    # also switch on httpx/httpcore wire logging, whose records can contain
+    # request and response headers, including cookies.
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if getattr(args, "verbose", False):
+        logging.getLogger(__package__ or "lino_corpus_ingest").setLevel(logging.DEBUG)
     result = args.func(args)
     return int(result)
 

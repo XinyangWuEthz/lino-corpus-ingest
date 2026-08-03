@@ -70,8 +70,15 @@ def _collection_record(
     if ordered:
         titles = "\n".join(f"- {product.title}" for product in ordered)
         lines.append(f"Products in this collection:\n{titles}")
+    # The handle is what appears in the URL a reader may have in hand, so it
+    # is worth retrieving on.
     keywords = _sorted_unique(
-        [collection.title, *(product.title for product in ordered)]
+        [
+            collection.title,
+            collection.handle,
+            *(product.title for product in ordered),
+            *(product.handle for product in ordered),
+        ]
     )
     return _record(
         entry=entry,
@@ -172,7 +179,7 @@ def _variant_line(
 
 
 def _product_keywords(product: ShopifyProduct) -> list[str]:
-    terms: list[str] = [product.title]
+    terms: list[str] = [product.title, product.handle]
     if product.product_type:
         terms.append(product.product_type)
     terms.extend(product.tags)
