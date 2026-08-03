@@ -220,3 +220,35 @@ def test_requires_base_url(tmp_path: Path) -> None:
     lines = _shopify_with(base_url="")
     with pytest.raises(ValueError, match="base_url"):
         load_sources(_write(tmp_path, lines))
+
+
+@pytest.mark.parametrize(
+    "base_url",
+    [
+        "https://shop.lino-biotech.com#frag",
+        "https://shop.lino-biotech.com/#frag",
+    ],
+)
+def test_rejects_base_url_fragment(tmp_path: Path, base_url: str) -> None:
+    lines = _shopify_with(base_url=f'base_url = "{base_url}"')
+    with pytest.raises(ValueError, match="fragment"):
+        load_sources(_write(tmp_path, lines))
+
+
+def test_count_mismatch_defaults_to_warn(tmp_path: Path) -> None:
+    (entry,) = load_sources(_write(tmp_path, _SHOPIFY_LINES))
+    assert isinstance(entry, ShopifyCollectionSource)
+    assert entry.count_mismatch == "warn"
+
+
+def test_count_mismatch_can_be_set_to_fail(tmp_path: Path) -> None:
+    lines = [*_SHOPIFY_LINES, 'count_mismatch = "fail"']
+    (entry,) = load_sources(_write(tmp_path, lines))
+    assert isinstance(entry, ShopifyCollectionSource)
+    assert entry.count_mismatch == "fail"
+
+
+def test_rejects_unknown_count_mismatch(tmp_path: Path) -> None:
+    lines = [*_SHOPIFY_LINES, 'count_mismatch = "explode"']
+    with pytest.raises(ValueError, match="count_mismatch"):
+        load_sources(_write(tmp_path, lines))

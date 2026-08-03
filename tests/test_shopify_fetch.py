@@ -6,7 +6,7 @@ the adapter's per-request override is exercised rather than assumed.
 """
 
 from collections.abc import Callable
-from dataclasses import fields, is_dataclass
+from dataclasses import fields, is_dataclass, replace
 from typing import Any
 
 import httpx
@@ -15,6 +15,7 @@ import pytest
 from lino_corpus_ingest import ShopifyCollectionSource
 from lino_corpus_ingest.adapters.shopify import (
     RetryPolicy,
+    ShopifyCountMismatchError,
     ShopifyEmptyCollectionError,
     ShopifyHTTPError,
     ShopifyPaginationError,
@@ -176,12 +177,8 @@ def test_request_urls_and_query_are_exact() -> None:
 
     _fetch(respond)
 
-    # Page 2 is always requested: an empty page is the only safe stop signal.
-    assert seen == [
-        _COLLECTION_URL,
-        f"{_PRODUCTS_URL}?limit=250&page=1",
-        f"{_PRODUCTS_URL}?limit=250&page=2",
-    ]
+    # products_count agrees with what page 1 delivered, so no probe page.
+    assert seen == [_COLLECTION_URL, f"{_PRODUCTS_URL}?limit=250&page=1"]
 
 
 def test_volatile_fields_are_absent_from_the_normalized_model() -> None:
@@ -457,21 +454,12 @@ def test_retry_after_shorter_than_backoff_does_not_shorten_it() -> None:
     assert delays == [0.5]
 
 
-def test_retry_after_is_capped() -> None:
-    delays: list[float] = []
-    _fetch(
-        _retry_after_responder("86400"),
-        retry=RetryPolicy(sleep=delays.append, max_retry_after=30.0),
-    )
-    assert delays == [30.0]
-
-
 def test_retry_after_http_date_is_honoured_in_utc() -> None:
     delays: list[float] = []
     # 2015-10-21T07:28:00Z is epoch 1445412480; freeze "now" 60s earlier. The
     # cap is raised so this exercises the date arithmetic, not the cap.
     policy = RetryPolicy(
-        sleep=delays.append, now=lambda: 1445412420.0, max_retry_after=120.0
+        sleep=delays.append, now=lambda: 1445412420.0, total_deadline=120.0
     )
     _fetch(_retry_after_responder("Wed, 21 Oct 2015 07:28:00 GMT"), retry=policy)
     assert delays == [60.0]
@@ -480,7 +468,7 @@ def test_retry_after_http_date_is_honoured_in_utc() -> None:
 def test_retry_after_naive_http_date_is_treated_as_utc() -> None:
     delays: list[float] = []
     policy = RetryPolicy(
-        sleep=delays.append, now=lambda: 1445412420.0, max_retry_after=120.0
+        sleep=delays.append, now=lambda: 1445412420.0, total_deadline=120.0
     )
     _fetch(_retry_after_responder("Wed, 21 Oct 2015 07:28:00"), retry=policy)
     assert delays == [60.0]
@@ -756,3 +744,113 @@ def test_missing_optional_fields_default_cleanly() -> None:
     assert normalized.options == ()
     assert normalized.variants[0].sku == ""
     assert normalized.variants[0].option_values == ()
+
+
+# -- Retry-After is a floor, bounded by a total deadline -------------------
+
+
+def test_retry_after_60_is_honoured_in_full_then_succeeds() -> None:
+    """collection 200 -> products 429 Retry-After: 60 -> products 200."""
+    seen: list[str] = []
+    base = _single_page_responder()
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith(f"/{_HANDLE}.json"):
+            return base(request)
+        seen.append("products")
+        if len(seen) == 1:
+            return httpx.Response(429, headers={"Retry-After": "60"})
+        return base(request)
+
+    delays: list[float] = []
+    collection = _fetch(respond, retry=RetryPolicy(sleep=delays.append))
+
+    # The server asked for 60s; we must not come back before that.
+    assert delays == [60.0]
+    assert len(collection.products) == 1
+
+
+def test_retry_after_beyond_the_deadline_fails_immediately() -> None:
+    """Truncating a Retry-After would retry earlier than the store allows."""
+    delays: list[float] = []
+    policy = RetryPolicy(sleep=delays.append, total_deadline=120.0)
+
+    with pytest.raises(ShopifyHTTPError, match="deadline"):
+        _fetch(_retry_after_responder("86400"), retry=policy)
+
+    assert delays == []
+
+
+def test_retry_after_never_shorter_than_the_backoff_schedule() -> None:
+    delays: list[float] = []
+    _fetch(_retry_after_responder("0"), retry=RetryPolicy(sleep=delays.append))
+    assert delays == [0.5]
+
+
+def test_repeated_retry_after_stops_at_the_total_deadline() -> None:
+    def respond(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(429, headers={"Retry-After": "60"})
+
+    delays: list[float] = []
+    policy = RetryPolicy(sleep=delays.append, total_deadline=120.0)
+    with pytest.raises(ShopifyHTTPError, match="deadline"):
+        _fetch(respond, retry=policy)
+
+    # Two full 60s waits fit the 120s budget; the third would exceed it.
+    assert delays == [60.0, 60.0]
+
+
+# -- products_count terminates pagination ----------------------------------
+
+
+def test_exact_products_count_stops_without_another_page() -> None:
+    """The live collection has 6 products; page 2 is a wasted request."""
+    requested: list[int] = []
+    products = [_product(100 + n, f"p{n}") for n in range(6)]
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith(f"/{_HANDLE}.json"):
+            return httpx.Response(200, json=_collection_payload(products_count=6))
+        requested.append(int(request.url.params.get("page", "1")))
+        page = int(request.url.params.get("page", "1"))
+        return httpx.Response(200, json={"products": products if page == 1 else []})
+
+    collection = _fetch(respond)
+
+    assert requested == [1]
+    assert len(collection.products) == 6
+
+
+def test_missing_products_count_still_probes_for_an_empty_page() -> None:
+    requested: list[int] = []
+    base = _paged_responder([[_product(111, "a")]])
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        if "products.json" in request.url.path:
+            requested.append(int(request.url.params.get("page", "1")))
+        return base(request)
+
+    _fetch(respond, page_limit=2)
+
+    assert requested == [1, 2]
+
+
+# -- count mismatch is configurable ----------------------------------------
+
+
+def test_count_mismatch_warns_by_default(caplog: pytest.LogCaptureFixture) -> None:
+    responder = _single_page_responder(collection=_collection_payload(products_count=9))
+    with caplog.at_level("WARNING"):
+        collection = _fetch(responder)
+
+    assert len(collection.products) == 1
+    assert "products_count" in caplog.text
+
+
+def test_count_mismatch_fails_when_configured() -> None:
+    responder = _single_page_responder(collection=_collection_payload(products_count=9))
+    entry = replace(_entry(), count_mismatch="fail")
+
+    with _client(responder) as client:
+        with pytest.raises(ShopifyCountMismatchError, match="products_count"):
+            fetch_shopify_collection(entry, client)

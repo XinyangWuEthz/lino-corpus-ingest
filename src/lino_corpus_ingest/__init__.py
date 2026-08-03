@@ -4,7 +4,7 @@ Extracts HTML sitemaps, PDFs and Shopify collections into the versioned corpus
 JSON contract that Lino's documentation-assistant loader consumes.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 from .adapters import FetchedPdf, fetch_pdf, parse_sitemap_links
 from .boilerplate import drop_boilerplate

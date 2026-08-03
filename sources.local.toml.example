@@ -10,7 +10,14 @@
 
 # --- Shopify collection (structured collection/product JSON) -----------------
 # Ingests stable catalogue facts only. base_url must be https, with no path,
-# query or credentials; collection_handle must be a lowercase Shopify handle.
+# query, fragment or credentials; collection_handle must be a lowercase Shopify
+# handle.
+#
+# count_mismatch controls what happens when the collection's products_count
+# disagrees with the number of products fetched: "warn" (default) logs and
+# continues, which suits a third-party store where the two counts legitimately
+# differ; "fail" aborts the source, which suits a first-party store where a
+# disagreement means a possibly incomplete snapshot.
 [[source]]
 format = "shopify_collection"
 source_id_prefix = "example-shop-accessories-"
@@ -24,6 +31,7 @@ claim_types = ["general"]
 transferability = "focal_validated"
 base_url = "https://shop.example.com"
 collection_handle = "accessories"
+count_mismatch = "warn"
 license = "first-party"
 
 # --- Remote PDF (downloaded at build time) -----------------------------------

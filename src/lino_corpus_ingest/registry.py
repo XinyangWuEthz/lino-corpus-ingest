@@ -60,6 +60,9 @@ ALLOWED_CLAIM_TYPES = frozenset(
 ALLOWED_TRANSFERABILITY = frozenset(
     {"shared", "focal_validated", "analogy_only", "not_transferable"}
 )
+# How a shopify_collection source reacts when the store's own
+# products_count disagrees with the number of products actually fetched.
+ALLOWED_COUNT_MISMATCH = frozenset({"warn", "fail"})
 
 
 @dataclass(frozen=True)
@@ -93,6 +96,7 @@ class PdfSource(Source):
 class ShopifyCollectionSource(Source):
     base_url: str
     collection_handle: str
+    count_mismatch: str = "warn"
 
 
 @dataclass(frozen=True)
@@ -155,6 +159,11 @@ def _entry_from_mapping(value: object, path: Path) -> Source:
             _required_str(entry, "collection_handle", path),
             context=f"collection_handle of {path}",
         )
+        count_mismatch = _optional_str(entry, "count_mismatch", path) or "warn"
+        if count_mismatch not in ALLOWED_COUNT_MISMATCH:
+            raise ValueError(
+                f"Unsupported count_mismatch {count_mismatch!r} in {path}"
+            )
         return ShopifyCollectionSource(
             source_id_prefix=_required_str(entry, "source_id_prefix", path),
             title_prefix=_required_str(entry, "title_prefix", path),
@@ -168,6 +177,7 @@ def _entry_from_mapping(value: object, path: Path) -> Source:
             transferability=taxonomy.transferability,
             base_url=origin.root,
             collection_handle=handle,
+            count_mismatch=count_mismatch,
         )
     if source_format == "pdf":
         remote_url = _optional_str(entry, "url", path)

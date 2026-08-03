@@ -153,8 +153,17 @@ Deliberately excluded, and asserted absent by the test suite:
 `images`/`featured_image` and any image URL, cart and checkout content, and
 Shopify theme/navigation markup.
 
-**This corpus cannot answer price, stock or availability questions**, by
-construction — those fields have no representation in the normalized model.
+**No structured price, stock or availability field can reach this corpus** —
+those fields have no representation in the normalized model, so the guarantee
+is structural rather than a filtering pass that could miss a case.
+
+That is a guarantee about *fields*, not about *prose*. Product descriptions are
+free-form merchant text and may still mention a price, a pack size or a lead
+time, and `body_html` is ingested as written. Treat the corpus as unable to
+answer price and availability questions **authoritatively**: it carries no live
+commercial state, and anything of that kind appearing in a description is a
+snapshot of whatever the merchant typed, with no guarantee it is current.
+Consumers should route such questions to the store rather than to this corpus.
 
 #### Determinism
 

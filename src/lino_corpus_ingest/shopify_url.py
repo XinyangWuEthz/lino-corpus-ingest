@@ -73,12 +73,17 @@ def parse_origin(base_url: str, *, context: str) -> Origin:
             f"Shopify base_url {text!r} in {context} has no host"
         )
     if url.raw_path not in (b"", b"/"):
-        # Collection paths are built absolute, so a configured path component
+        # Collection paths are built absolute, so a configured path or query
         # would be silently discarded. A loud config error beats a silent
-        # wrong URL.
+        # wrong URL. `raw_path` covers path and query but NOT the fragment,
+        # which is checked separately below.
         raise ShopifyOriginError(
-            f"Shopify base_url {text!r} in {context} must not include a path, "
-            "query or fragment"
+            f"Shopify base_url {text!r} in {context} must not include a path "
+            "or query"
+        )
+    if url.fragment:
+        raise ShopifyOriginError(
+            f"Shopify base_url {text!r} in {context} must not include a fragment"
         )
     return Origin(host=url.host, port=url.port or _HTTPS_DEFAULT_PORT)
 
