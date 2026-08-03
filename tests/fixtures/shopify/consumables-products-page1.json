@@ -1,0 +1,302 @@
+{
+  "products": [
+    {
+      "id": 15220392984951,
+      "title": "Glass vials for sampler",
+      "handle": "glass-vials-for-sampler",
+      "body_html": "<p>Transparent borosilicate glass vials for sample storage and autosampler operation. Four configurations cover the most common sample volumes and cap formats:</p><ul>\n<li>Crimp cap, 0.3 mL</li>\n<li>Crimp cap, 2 mL</li>\n<li>Screw cap, 0.3 mL</li>\n<li>Screw cap, 2 mL</li>\n</ul><p>Each pack contains 100 vials for low protein binding and chemical resistance.</p>",
+      "published_at": "2026-01-05T09:00:00+01:00",
+      "created_at": "2026-01-05T09:00:00+01:00",
+      "updated_at": "2026-08-03T09:18:05+02:00",
+      "vendor": "Example Biotech AG",
+      "product_type": "Consumable",
+      "tags": [
+        "storage",
+        "vials",
+        "storage"
+      ],
+      "variants": [
+        {
+          "id": 901,
+          "title": "2 mL / Crimp Cap",
+          "option1": "2 mL",
+          "option2": "Crimp Cap",
+          "option3": null,
+          "sku": "130-141-201",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "49.00",
+          "grams": 2,
+          "compare_at_price": "59.00",
+          "position": 1,
+          "product_id": 0,
+          "created_at": "2026-02-13T14:09:37+01:00",
+          "updated_at": "2026-08-03T09:18:05+02:00"
+        },
+        {
+          "id": 902,
+          "title": "2 mL / Screw Cap",
+          "option1": "2 mL",
+          "option2": "Screw Cap",
+          "option3": null,
+          "sku": "130-141-202",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "49.00",
+          "grams": 2,
+          "compare_at_price": "59.00",
+          "position": 2,
+          "product_id": 0,
+          "created_at": "2026-02-13T14:09:37+01:00",
+          "updated_at": "2026-08-03T09:18:05+02:00"
+        },
+        {
+          "id": 903,
+          "title": "0.3 mL / Crimp Cap",
+          "option1": "0.3 mL",
+          "option2": "Crimp Cap",
+          "option3": null,
+          "sku": "130-141-203",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "49.00",
+          "grams": 2,
+          "compare_at_price": "59.00",
+          "position": 3,
+          "product_id": 0,
+          "created_at": "2026-02-13T14:09:37+01:00",
+          "updated_at": "2026-08-03T09:18:05+02:00"
+        },
+        {
+          "id": 904,
+          "title": "0.3 mL / Screw Cap",
+          "option1": "0.3 mL",
+          "option2": "Screw Cap",
+          "option3": null,
+          "sku": "130-141-204",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "49.00",
+          "grams": 2,
+          "compare_at_price": "59.00",
+          "position": 4,
+          "product_id": 0,
+          "created_at": "2026-02-13T14:09:37+01:00",
+          "updated_at": "2026-08-03T09:18:05+02:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 5001,
+          "product_id": 15220392984951,
+          "position": 1,
+          "src": "https://cdn.example-shop.test/files/5001.png?v=1754205485",
+          "width": 800,
+          "height": 600,
+          "variant_ids": [],
+          "created_at": "2026-02-13T14:09:37+01:00",
+          "updated_at": "2026-08-03T09:18:05+02:00"
+        }
+      ],
+      "options": [
+        {
+          "name": "Volume",
+          "position": 1,
+          "values": [
+            "2 mL",
+            "0.3 mL"
+          ]
+        },
+        {
+          "name": "Closure Type",
+          "position": 2,
+          "values": [
+            "Crimp Cap",
+            "Screw Cap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15213492994423,
+      "title": "Caps for glass vials",
+      "handle": "caps-for-glass-vials",
+      "body_html": "<p data-start=\"0\">Replacement caps with a <meta charset=\"utf-8\"><strong>silicone septum</strong> for the glass vials used in the autosampler.</p><table><thead><tr><th>Closure</th><th>Pack</th></tr></thead><tbody><tr><td>Crimp</td><td>100</td></tr><tr><td>Screw</td><td>100</td></tr></tbody></table>",
+      "published_at": "2026-01-06T09:00:00+01:00",
+      "created_at": "2026-01-06T09:00:00+01:00",
+      "updated_at": "2026-08-03T09:18:05+02:00",
+      "vendor": "Example Biotech AG",
+      "product_type": "",
+      "tags": [],
+      "variants": [
+        {
+          "id": 801,
+          "title": "Crimp",
+          "option1": "Crimp",
+          "option2": null,
+          "option3": null,
+          "sku": "130-141-301",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "49.00",
+          "grams": 2,
+          "compare_at_price": "59.00",
+          "position": 1,
+          "product_id": 0,
+          "created_at": "2026-02-13T14:09:37+01:00",
+          "updated_at": "2026-08-03T09:18:05+02:00"
+        },
+        {
+          "id": 802,
+          "title": "Screw",
+          "option1": "Screw",
+          "option2": null,
+          "option3": null,
+          "sku": "130-141-302",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "49.00",
+          "grams": 2,
+          "compare_at_price": "59.00",
+          "position": 2,
+          "product_id": 0,
+          "created_at": "2026-02-13T14:09:37+01:00",
+          "updated_at": "2026-08-03T09:18:05+02:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 5002,
+          "product_id": 15213492994423,
+          "position": 1,
+          "src": "https://cdn.example-shop.test/files/5002.png?v=1754205485",
+          "width": 800,
+          "height": 600,
+          "variant_ids": [],
+          "created_at": "2026-02-13T14:09:37+01:00",
+          "updated_at": "2026-08-03T09:18:05+02:00"
+        }
+      ],
+      "options": [
+        {
+          "name": "Closure type",
+          "position": 1,
+          "values": [
+            "Crimp",
+            "Screw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15379820740983,
+      "title": "Quality control oligo (lyophilized)",
+      "handle": "quality-control-oligo",
+      "body_html": "<p>QC oligo standards are sequence-matched to the sensor chip and verify successful hybridization across all measurement spots.</p>Amount: 10 nmol<br>Lyophilized<br><p>Select the complementary sequence for your matching chip.</p>",
+      "published_at": "2026-02-13T14:09:37+01:00",
+      "created_at": "2026-02-13T14:09:37+01:00",
+      "updated_at": "2026-08-03T09:18:05+02:00",
+      "vendor": "Example Biotech AG",
+      "product_type": "Adapters",
+      "tags": [
+        "oligo",
+        "QC"
+      ],
+      "variants": [
+        {
+          "id": 701,
+          "title": "1",
+          "option1": "1",
+          "option2": null,
+          "option3": null,
+          "sku": "130-141-275",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "49.00",
+          "grams": 2,
+          "compare_at_price": "59.00",
+          "position": 1,
+          "product_id": 0,
+          "created_at": "2026-02-13T14:09:37+01:00",
+          "updated_at": "2026-08-03T09:18:05+02:00"
+        },
+        {
+          "id": 702,
+          "title": "2",
+          "option1": "2",
+          "option2": null,
+          "option3": null,
+          "sku": "130-141-276",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "49.00",
+          "grams": 2,
+          "compare_at_price": "59.00",
+          "position": 2,
+          "product_id": 0,
+          "created_at": "2026-02-13T14:09:37+01:00",
+          "updated_at": "2026-08-03T09:18:05+02:00"
+        },
+        {
+          "id": 703,
+          "title": "BF (for backfilling)",
+          "option1": "BF (for backfilling)",
+          "option2": null,
+          "option3": null,
+          "sku": "130-141-277",
+          "requires_shipping": true,
+          "taxable": true,
+          "featured_image": null,
+          "available": true,
+          "price": "49.00",
+          "grams": 2,
+          "compare_at_price": "59.00",
+          "position": 3,
+          "product_id": 0,
+          "created_at": "2026-02-13T14:09:37+01:00",
+          "updated_at": "2026-08-03T09:18:05+02:00"
+        }
+      ],
+      "images": [
+        {
+          "id": 5003,
+          "product_id": 15379820740983,
+          "position": 1,
+          "src": "https://cdn.example-shop.test/files/5003.png?v=1754205485",
+          "width": 800,
+          "height": 600,
+          "variant_ids": [],
+          "created_at": "2026-02-13T14:09:37+01:00",
+          "updated_at": "2026-08-03T09:18:05+02:00"
+        }
+      ],
+      "options": [
+        {
+          "name": "Complementary sequence ID",
+          "position": 1,
+          "values": [
+            "1",
+            "2",
+            "BF (for backfilling)"
+          ]
+        }
+      ]
+    }
+  ]
+}

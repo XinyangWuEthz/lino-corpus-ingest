@@ -2,7 +2,7 @@
   "version": 1,
   "meta": {
     "corpus_format_version": 1,
-    "tool_version": "0.1.0",
+    "tool_version": "0.2.0",
     "parser_version": "docling-parse==5.11.0",
     "source_content_sha256": "dffa66e6b8ab907941103b5bc00bfa86ed5b00c8309f58d2a050eb3dfa097848",
     "document_count": 2

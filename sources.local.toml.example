@@ -8,6 +8,24 @@
 # Local PDF paths MUST be relative and MUST stay inside the registry's own
 # directory (path traversal such as "../secret.pdf" is rejected).
 
+# --- Shopify collection (structured collection/product JSON) -----------------
+# Ingests stable catalogue facts only. base_url must be https, with no path,
+# query or credentials; collection_handle must be a lowercase Shopify handle.
+[[source]]
+format = "shopify_collection"
+source_id_prefix = "example-shop-accessories-"
+title_prefix = "Example Shop Accessories"
+source_type = "lino_docs"
+product_scope = "product"
+authority_tier = 1
+source_technology = "lino_focal_molography"
+applicable_technologies = ["lino_focal_molography"]
+claim_types = ["general"]
+transferability = "focal_validated"
+base_url = "https://shop.example.com"
+collection_handle = "accessories"
+license = "first-party"
+
 # --- Remote PDF (downloaded at build time) -----------------------------------
 [[source]]
 format = "pdf"

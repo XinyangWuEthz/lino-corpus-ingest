@@ -21,14 +21,24 @@ import httpx
 
 from . import __version__
 from .corpus_schema import CorpusValidationError, validate_corpus
+from .html_blocks import BLOCK_RENDERER_VERSION
 from .pdf_extract import PARSER_VERSION
 from .producer import (
     build_external_records,
     build_pdf_records,
+    build_shopify_records,
     fetch_pages,
     fetch_pdf,
+    fetch_shopify_collection,
+    shopify_source_bytes,
 )
-from .registry import HtmlSitemapSource, PdfSource, Source, load_sources
+from .registry import (
+    HtmlSitemapSource,
+    PdfSource,
+    ShopifyCollectionSource,
+    Source,
+    load_sources,
+)
 from .writer import Corpus, build_corpus, source_content_sha256, write_corpus
 
 logger = logging.getLogger(__name__)
@@ -45,7 +55,7 @@ def _make_client() -> httpx.Client:
 
 
 def _needs_network(entry: Source) -> bool:
-    if isinstance(entry, HtmlSitemapSource):
+    if isinstance(entry, HtmlSitemapSource | ShopifyCollectionSource):
         return True
     if isinstance(entry, PdfSource):
         return entry.path is None
@@ -62,9 +72,11 @@ class _BuildResult:
     out_name: str
     records: tuple[dict[str, object], ...]
     source_bytes: bytes
+    parser_version: str
 
 
 def _build_source(entry: Source, client: httpx.Client) -> _BuildResult:
+    parser_version = PARSER_VERSION
     if isinstance(entry, HtmlSitemapSource):
         pages = fetch_pages(entry, client)
         records = build_external_records(pages, entry)
@@ -73,6 +85,16 @@ def _build_source(entry: Source, client: httpx.Client) -> _BuildResult:
         pdf = fetch_pdf(entry, client)
         records = build_pdf_records(pdf, entry)
         source_bytes = pdf.content
+    elif isinstance(entry, ShopifyCollectionSource):
+        collection = fetch_shopify_collection(entry, client)
+        records = build_shopify_records(collection, entry)
+        # Hashing the normalized projection, not the raw responses: Shopify
+        # stamps updated_at on every product, so raw bytes would churn on
+        # every unrelated merchant edit.
+        source_bytes = shopify_source_bytes(collection)
+        # This corpus never touches docling, so reporting its version would
+        # misattribute the output.
+        parser_version = f"html-blocks=={BLOCK_RENDERER_VERSION}"
     else:
         raise TypeError(f"Unsupported source registry entry: {type(entry).__name__}")
     return _BuildResult(
@@ -80,6 +102,7 @@ def _build_source(entry: Source, client: httpx.Client) -> _BuildResult:
         out_name=_out_name(entry),
         records=records,
         source_bytes=source_bytes,
+        parser_version=parser_version,
     )
 
 
@@ -161,7 +184,7 @@ def _run_build(args: argparse.Namespace) -> int:
         corpus = build_corpus(
             list(result.records),
             source_content_sha256=source_content_sha256(result.source_bytes),
-            parser_version=PARSER_VERSION,
+            parser_version=result.parser_version,
             tool_version=__version__,
         )
         try:
@@ -186,7 +209,14 @@ def _run_build(args: argparse.Namespace) -> int:
                 len(corpus["documents"]),
                 out_name,
             )
-        if args.prune:
+        if args.prune and failures:
+            # Pruning after a failure would delete the previous good corpus of
+            # the very source that just failed, turning a transient store
+            # error into data loss.
+            logger.warning(
+                "Skipping --prune: %d source(s) failed this run", len(failures)
+            )
+        elif args.prune:
             _prune(out_dir, set(corpora))
 
     _print_summary(corpora, failures)

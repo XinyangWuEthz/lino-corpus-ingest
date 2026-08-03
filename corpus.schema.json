@@ -127,8 +127,10 @@
           "source_type": {
             "type": "string",
             "enum": [
+              "code_fact",
               "external_reference",
               "glossary",
+              "lino_docs",
               "scientific_paper",
               "vendor_doc"
             ]
@@ -145,6 +147,55 @@
           },
           "authority_tier": {
             "type": "integer"
+          },
+          "source_technology": {
+            "type": "string",
+            "enum": [
+              "biointeraction_general",
+              "bli",
+              "focal_molography",
+              "lino_focal_molography",
+              "spr",
+              "unknown"
+            ]
+          },
+          "applicable_technologies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "biointeraction_general",
+                "bli",
+                "focal_molography",
+                "lino_focal_molography",
+                "spr",
+                "unknown"
+              ]
+            }
+          },
+          "claim_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "binding_kinetics",
+                "comparison",
+                "general",
+                "mechanism",
+                "product_operation",
+                "surface_chemistry",
+                "troubleshooting"
+              ]
+            }
+          },
+          "transferability": {
+            "type": "string",
+            "enum": [
+              "analogy_only",
+              "focal_validated",
+              "not_transferable",
+              "shared"
+            ]
           }
         }
       }

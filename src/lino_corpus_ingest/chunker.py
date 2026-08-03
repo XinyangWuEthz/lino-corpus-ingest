@@ -27,6 +27,16 @@ def slugify(text: str) -> str:
     return "-".join(_SLUG_PATTERN.findall(text.lower()))
 
 
+def domain_tags(breadcrumbs: tuple[str, ...]) -> tuple[str, ...]:
+    """Derive sorted domain tags from breadcrumbs, as HTML/PDF chunks do."""
+    return _domain_tags(breadcrumbs)
+
+
+def source_host(page_url: str) -> str:
+    """Host used as the citation's source label."""
+    return _host(page_url)
+
+
 def chunk_page(
     sections: tuple[DocumentSection, ...],
     page_path: str,

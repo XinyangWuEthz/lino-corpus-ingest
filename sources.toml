@@ -1,7 +1,8 @@
 # Declarative registry of external knowledge sources ingested by
 # `lino-corpus-ingest build`.
 #
-# This committed registry contains ONLY the permissioned SPR Pages source.
+# This committed registry contains only sources that are permissioned or
+# first-party: the SPR Pages sitemap and the lino Biotech shop collections.
 # PDF sources reference copyrighted books and are NOT committed here; copy
 # `sources.local.toml.example` to `sources.local.toml` (gitignored) and point
 # it at your own licensed source_files/ PDFs.
@@ -16,3 +17,23 @@ authority_tier = 4
 base_url = "https://www.sprpages.nl"
 sitemap_url = "https://www.sprpages.nl/index.php?id=1&option=com_osmap&view=html"
 license = "Used with permission of the SPR Pages author; every chunk links back to the source page."
+
+# First-party lino Biotech shop collection, ingested from Shopify's structured
+# collection/product JSON. Only stable catalogue facts are ingested: titles,
+# descriptions, product types, tags, options, variant SKUs and canonical URLs.
+# Prices, availability, inventory and timestamps are deliberately excluded, so
+# this corpus must never be used to answer price or stock questions.
+[[source]]
+format = "shopify_collection"
+source_id_prefix = "lino-shop-consumables-"
+title_prefix = "Lino Biotech Consumables"
+source_type = "lino_docs"
+product_scope = "product"
+authority_tier = 1
+source_technology = "lino_focal_molography"
+applicable_technologies = ["lino_focal_molography"]
+claim_types = ["general"]
+transferability = "focal_validated"
+base_url = "https://shop.lino-biotech.com"
+collection_handle = "consumables"
+license = "first-party"

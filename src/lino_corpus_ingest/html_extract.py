@@ -4,12 +4,11 @@ Ported verbatim from ``_ingest/_html_sections.py`` — output must be identical
 for identical input.
 """
 
-import unicodedata
 from dataclasses import dataclass, field
-from html import unescape
 from html.parser import HTMLParser
 
 from .models import DocumentSection
+from .text_norm import normalize_inline
 
 _HEADING_TAGS = {"h1": 1, "h2": 2, "h3": 3, "h4": 4}
 _SKIP_TAGS = {"script", "style"}
@@ -63,8 +62,8 @@ class _SectionParser(HTMLParser):
     def sections(self) -> tuple[DocumentSection, ...]:
         result: list[DocumentSection] = []
         for raw in self._sections:
-            heading = _normalize("".join(raw.heading_parts))
-            body = _normalize("".join(raw.body_parts))
+            heading = normalize_inline("".join(raw.heading_parts))
+            body = normalize_inline("".join(raw.body_parts))
             if not heading and not body:
                 continue
             result.append(
@@ -77,12 +76,6 @@ class _SectionParser(HTMLParser):
                 )
             )
         return tuple(result)
-
-
-def _normalize(text: str) -> str:
-    unescaped = unescape(text)
-    normalized = unicodedata.normalize("NFKC", unescaped)
-    return " ".join(normalized.split())
 
 
 def extract_sections(html: str) -> tuple[DocumentSection, ...]:

@@ -14,15 +14,20 @@ from pathlib import Path
 import httpx
 
 from lino_corpus_ingest import (
+    BLOCK_RENDERER_VERSION,
     PARSER_VERSION,
     HtmlSitemapSource,
     PdfSource,
+    ShopifyCollectionSource,
     __version__,
     build_corpus,
     build_external_records,
     build_pdf_records,
+    build_shopify_records,
     fetch_pages,
     fetch_pdf,
+    fetch_shopify_collection,
+    shopify_source_bytes,
     source_content_sha256,
     write_corpus,
 )
@@ -54,6 +59,22 @@ _PDF_ENTRY = PdfSource(
     url="https://example.com/kinetic-guide.pdf",
     path=None,
     license="open access",
+)
+
+
+_SHOPIFY_ENTRY = ShopifyCollectionSource(
+    source_id_prefix="lino-shop-consumables-",
+    title_prefix="Lino Biotech Consumables",
+    source_type="lino_docs",
+    product_scope="product",
+    authority_tier=1,
+    license="first-party",
+    source_technology="lino_focal_molography",
+    applicable_technologies=("lino_focal_molography",),
+    claim_types=("general",),
+    transferability="focal_validated",
+    base_url="https://shop.lino-biotech.com",
+    collection_handle="consumables",
 )
 
 
@@ -100,6 +121,22 @@ def main() -> None:
         tool_version=__version__,
     )
     write_corpus(pdf_corpus, GOLDEN / "kinetics-guide.json")
+
+    # Imported lazily so this generator does not depend on test-module import
+    # order; the responder serves the committed shopify fixtures.
+    from test_shopify_cli import shopify_responder
+
+    with httpx.Client(
+        transport=httpx.MockTransport(shopify_responder()), follow_redirects=True
+    ) as client:
+        collection = fetch_shopify_collection(_SHOPIFY_ENTRY, client)
+    shopify_corpus = build_corpus(
+        list(build_shopify_records(collection, _SHOPIFY_ENTRY)),
+        source_content_sha256=source_content_sha256(shopify_source_bytes(collection)),
+        parser_version=f"html-blocks=={BLOCK_RENDERER_VERSION}",
+        tool_version=__version__,
+    )
+    write_corpus(shopify_corpus, GOLDEN / "lino-shop-consumables.json")
 
     print("Regenerated goldens in", GOLDEN)
 
